@@ -1,0 +1,17 @@
+cc_binary {
+    name: "hostapd.sprd.e5",
+    stem: "hostapd",
+    defaults: ["hostapd_defaults"],
+    srcs: ["channel_config.c", "config_read.c"],
+    cflags: ["-DANDROID_LIB_STUB"],
+    ldflags: ["-Wl,--wrap=hostapd_config_read"],
+    init_rc: ["hostapd.sprd.e5.rc"],
+    vintf_fragments: ["android.hardware.wifi.hostapd.xml"],
+    overrides: ["hostapd"],
+}
+
+cc_test_host {
+    name: "sprd_hostapd_channel_test",
+    srcs: ["ChannelConfigTest.cpp", "channel_config.c"],
+    cflags: ["-Wall", "-Wextra", "-Werror"],
+}
