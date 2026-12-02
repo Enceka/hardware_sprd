@@ -6,7 +6,7 @@ cc_binary {
     cflags: ["-DANDROID_LIB_STUB"],
     ldflags: ["-Wl,--wrap=hostapd_config_read"],
     init_rc: ["hostapd.sprd.e5.rc"],
-    vintf_fragments: ["android.hardware.wifi.hostapd.xml"],
+    vintf_fragments: [":android.hardware.wifi.hostapd.xml"],
     overrides: ["hostapd"],
 }
 
