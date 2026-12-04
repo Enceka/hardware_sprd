@@ -1,0 +1,12 @@
+// SPDX-License-Identifier: Apache-2.0
+
+cc_library_shared {
+    name: "libwifi-hal-unisoc-compat",
+    vendor: true,
+    compile_multilib: "64",
+    relative_install_path: "hw",
+    srcs: ["wifi_hal_compat.cpp"],
+    header_libs: ["libhardware_legacy_headers"],
+    shared_libs: ["libdl", "liblog"],
+    cflags: ["-Wall", "-Wextra", "-Werror", "-fvisibility=hidden"],
+}
